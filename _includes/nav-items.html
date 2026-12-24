@@ -1,0 +1,73 @@
+{%- comment -%} Overrides nav-items.html of the minima theme: same page links, plus the "Project Pages" dropdown. {%- endcomment -%}
+<style>
+	.site-nav .nav-works { display: inline-block; position: relative; }
+	.nav-works summary { list-style: none; cursor: pointer; }
+	.nav-works summary::-webkit-details-marker { display: none; }
+	.nav-works summary span { font-size: 10px; margin-left: 4px; color: #818181; vertical-align: 1px; transition: transform 0.2s; }
+	.nav-works[open] summary span { transform: rotate(180deg); }
+	.nav-works div {
+		position: absolute;
+		right: 0;
+		top: calc(100% + 6px);
+		z-index: 10;
+		box-sizing: border-box;
+		width: 350px;
+		padding: 6px;
+		line-height: 1.4;
+		text-align: left;
+		background-color: #fdfdfd;
+		border: 1px solid #e7e7e7;
+		border-radius: 12px;
+		box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+		animation: nav-works-in 0.18s ease-out;
+	}
+	@keyframes nav-works-in { from { opacity: 0; transform: translateY(-6px); } }
+	.nav-works a {
+		display: grid;
+		grid-template-columns: 40px 1fr;
+		column-gap: 14px;
+		align-items: center;
+		padding: 10px 12px;
+		border-radius: 8px;
+		color: #818181;
+		font-size: 13px;
+	}
+	.nav-works a:hover { color: #656565; background-color: #f4f4f4; text-decoration: none; }
+	.nav-works img { width: 40px; height: 40px; }
+	.nav-works b { display: block; margin-bottom: 1px; font-size: 15px; font-weight: 500; color: #414141; }
+	.nav-works small { margin-left: 6px; font-size: 12px; font-weight: 400; color: #818181; }
+	@media screen and (max-width: 600px) {
+		.site-nav { z-index: 10; }
+		.site-nav .nav-works { display: block; }
+		.nav-works div { position: static; width: min(300px, calc(100vw - 80px)); margin: 4px -8px 4px 0; padding: 0; border: 0; box-shadow: none; }
+	}
+	@media (prefers-reduced-motion: reduce) { .nav-works div, .nav-works summary span { animation: none; transition: none; } }
+</style>
+<div class="nav-items">
+  {%- for path in include.paths -%}
+  {%- assign hyperpage = site.pages | where: "path", path | first -%}
+  {%- if hyperpage.title %}
+  <a class="nav-item" href="{{ hyperpage.url | relative_url }}">{{ hyperpage.title | escape }}</a>
+  {%- endif -%}
+  {%- endfor %}
+  <details class="nav-item nav-works" id="nav-works">
+    <summary>Project Pages <span class="fa-solid fa-chevron-down"></span></summary>
+    <div>
+      <a href="https://zhenghao2519.github.io/Dyn3D-Drive_Page/">
+        <img src="{{ '/images/icon_dyn3d_drive.png' | relative_url }}" alt="">
+        <span><b>Dyn3D-Drive</b>Refining VLA Driving Plans with Dynamic Spatial Encodings</span>
+      </a>
+      <a href="https://zhenghao2519.github.io/SpaceDrive_Page/">
+        <img src="{{ '/images/icon_spacedrive.png' | relative_url }}" alt="">
+        <span><b>SpaceDrive<small>CVPR 2026</small></b>Infusing Spatial Awareness into <nobr>VLM-based</nobr> Autonomous Driving</span>
+      </a>
+    </div>
+  </details>
+</div>
+<script>
+	(function () {
+		var works = document.getElementById('nav-works');
+		document.addEventListener('click', function (e) { if (!works.contains(e.target)) works.open = false; });
+		document.addEventListener('keydown', function (e) { if (e.key === 'Escape') works.open = false; });
+	})();
+</script>
