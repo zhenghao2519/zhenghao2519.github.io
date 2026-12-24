@@ -93,6 +93,31 @@ layout: page
 		font-size: 26px;
 	}
 
+	/* same look as the social icons in the footer */
+	.pub-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		margin: 8px 0 28px;
+	}
+
+	.pub-links a {
+		padding: 2px 10px;
+		font-size: 14px;
+		color: #656565;
+		border: 1px solid #e7e7e7;
+	}
+
+	.pub-links a:hover {
+		color: #414141;
+		border-color: #dadada;
+		text-decoration: none;
+	}
+
+	.pub-links span {
+		margin-right: 4px;
+	}
+
 	.publication {
 		margin-top: 100px;
 		;
@@ -173,6 +198,10 @@ layout: page
 			.post-meta {
 				font-size: 12px;
 			}
+
+			.pub-links a {
+				font-size: 12px;
+			}
 		}
 	}
 </style>
@@ -230,8 +259,12 @@ layout: page
 	</dic>
 	<a href="https://arxiv.org/abs/2512.10719v1" class="post-link"
 		style="color: rgb(28, 6, 78);">SpaceDrive: Infusing Spatial Awareness into VLM-based Autonomous Driving</a>
-	<div class="post-meta"  style="margin-bottom: 15px;">
+	<div class="post-meta">
 		IEEE/CVF Conference on Computer Vision and Pattern Recognition 2026 (CVPR) 
+	</div>
+	<div class="pub-links">
+		<a href="https://github.com/zhenghao2519/SpaceDrive"><span class="fa-brands fa-github"></span>GitHub</a>
+		<a href="https://zhenghao2519.github.io/SpaceDrive_Page/"><span class="fa-solid fa-globe"></span>Project Page</a>
 	</div>
 	
 	<dic class="post-meta">
@@ -240,8 +273,11 @@ layout: page
 	<a href="https://doi.org/10.1109/FiCloud58648.2023.00031" class="post-link"
 		style="color: rgb(28, 6, 78);">Self-sovereign Identity-based Access
 		Control Management in Forestry 4.0</a>
-	<div class="post-meta"  style="margin-bottom: 15px;">
+	<div class="post-meta">
 		IEEE International Conference on Future Internet of Things and Cloud 2023 (FiCloud)
+	</div>
+	<div class="pub-links">
+		<a href="https://github.com/zhenghao2519/Uni-SSIBAC"><span class="fa-brands fa-github"></span>GitHub</a>
 	</div>
 
 
