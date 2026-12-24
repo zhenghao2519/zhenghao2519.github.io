@@ -50,6 +50,7 @@ plugins:
 
 
 minima:
+  hide_site_feed_link: true
   nav_pages:
     - game.md
   # social_links:
@@ -64,7 +65,7 @@ minima:
 
     - title: LinkedIn profile
       icon: linkedin
-      url: "https://www.linkedin.com/in/zhenghao2519/"
+      url: "https://www.linkedin.com/in/zhenghao-zhang-patrick/"
 
     - title: ResearchGate profile
       icon: researchgate
